@@ -422,10 +422,10 @@ velocidadeY = -forcaVoar
 }
 function tocarMusica() {
     let musica = document.getElementById("musica");
-    musica.volume = 5.00;
+    musica.volume = 0.5;
 
-    musica.play().catch(function() {
-        // O navegador pode bloquear a reprodução até haver outra interação.
+    musica.play().catch(function(erro) {
+        console.error("Não foi possível iniciar a música:", erro);
     });
 }
 
