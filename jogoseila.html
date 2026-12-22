@@ -1,0 +1,451 @@
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=0.84">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="tela">
+
+    <div id="gameover">
+        <h1>você morreu</h1>
+        <button onclick="reiniciar()">
+            Tentar novamente
+        </button>
+    </div>
+
+    <div id="portal1">
+        <button onclick="teleport()"></button>
+    </div>
+
+    <div id="mundo">
+        <div id="pinimigo">😈</div>
+        <div id="inimigo">😈</div>
+        <div id="m">🧍</div>
+        <div id="parede"></div>
+        <div id="chao"></div>
+        <div id="qquadrado"></div>
+        <div id="quadrado"></div>
+        <div id="terceiro"></div>
+        <div id="quarto"></div>
+    </div>
+
+</div>
+
+<div id="controles">
+
+    <button onclick="voar()"></button>
+
+    <button
+        onpointerdown="iniciarEsquerda()"
+        onpointerup="pararEsquerda()"
+        onpointerleave="pararEsquerda()"
+        onpointercancel="pararEsquerda()">⬅️</button>
+
+    <button
+        onpointerdown="iniciarDireita()"
+        onpointerup="pararDireita()"
+        onpointerleave="pararDireita()"
+        onpointercancel="pararDireita()">➡️</button>
+
+    <button onpointerdown="pular()">⬆️</button>
+
+</div>
+
+<audio id="musica" loop>
+    <source src="DarkWinds.OGG" type="audio/ogg">
+</audio>
+
+<button onclick="alternarMusica()" id="botaoMusica">
+    🔇 Música OFF
+</button>
+
+</body>
+
+
+
+
+<script> 
+// VELOCIDADE
+let esquerda = 1.7;
+let direita = 1.7;
+let direcaoMonstro = 1;
+
+// POSIÇÃO DO JOGADOR
+let posicaox = 0;
+let posicaoy = 40;
+
+// FÍSICA
+let forcaVoar = 40;
+let velocidadeY = 0;
+let gravidade = 0.6;
+let forcaPulo = -11;
+let noChao = false;
+
+// CONTROLES
+let segurandoEsquerda = false;
+let segurandoDireita = false;
+
+// MORTE
+let morto = false;
+
+// ELEMENTOS
+let monstro = document.getElementById("inimigo");
+let jogador = document.getElementById("m");
+let quadrado = document.getElementById("quadrado");
+let qquadrado = document.getElementById("qquadrado");
+let terceiro = document.getElementById("terceiro");
+let chao = document.getElementById("chao");
+let mundo = document.getElementById("mundo");
+let parede = document.getElementById("parede");
+let pinimigo = document.getElementById("pinimigo");
+let quarto = document.getElementById("quarto");
+
+// PLATAFORMAS
+let plataformas = [quadrado, qquadrado, terceiro, quarto];
+
+// MONSTROS
+let monstros = [monstro, pinimigo];
+
+// POSIÇÕES INICIAIS INDIVIDUAIS
+let posicoesMonstros = [560, 2000];
+
+// LIMITES DO MOVIMENTO
+let limiteEsquerdo = 540;
+let limiteDireito = 1100;
+
+// POSICIONAR OS MONSTROS
+for (let i = 0; i < monstros.length; i++) {
+    monstros[i].style.position = "absolute";
+    monstros[i].style.left = posicoesMonstros[i] + "px";
+}
+
+// MOVIMENTO DOS MONSTROS
+function moverMonstros() {
+
+    if (!morto) {
+
+        let primeiraPosicao = parseFloat(monstros[0].style.left);
+
+        if (primeiraPosicao >= limiteDireito) {
+            direcaoMonstro = -1;
+        }
+
+        if (primeiraPosicao <= limiteEsquerdo) {
+            direcaoMonstro = 1;
+        }
+
+        for (let monstro of monstros) {
+
+            let atual = parseFloat(monstro.style.left);
+
+            monstro.style.left =
+                (atual + direcaoMonstro) + "px";
+        }
+    }
+
+    requestAnimationFrame(moverMonstros);
+}
+
+// CONTROLES
+function iniciarEsquerda() {
+    segurandoEsquerda = true;
+}
+
+function pararEsquerda() {
+    segurandoEsquerda = false;
+}
+
+function iniciarDireita() {
+    segurandoDireita = true;
+}
+
+function pararDireita() {
+    segurandoDireita = false;
+}
+
+// PAREDE INVISÍVEL
+function colisaoParede() {
+
+    let limite = parede.offsetLeft - jogador.offsetWidth;
+
+    if (posicaox > limite) {
+        posicaox = limite;
+        jogador.style.left = posicaox + "px";
+    }
+}
+
+// COLISÃO LATERAL
+function colidiuNaLateral() {
+
+    let a = jogador.getBoundingClientRect();
+
+    return plataformas.some(function(plataforma) {
+
+        let b = plataforma.getBoundingClientRect();
+
+        return (
+            a.right > b.left &&
+            a.left < b.right &&
+            a.bottom > b.top &&
+            a.top < b.bottom
+        );
+    });
+}
+
+// DIREITA
+function dmover() {
+
+    if (morto) return;
+
+    let anterior = posicaox;
+
+    posicaox += direita;
+
+    colisaoParede();
+
+    jogador.style.left = posicaox + "px";
+
+    if (colidiuNaLateral()) {
+        posicaox = anterior;
+        jogador.style.left = posicaox + "px";
+    }
+}
+
+// ESQUERDA
+function emover() {
+
+    if (morto) return;
+
+    let anterior = posicaox;
+
+    posicaox -= esquerda;
+
+    jogador.style.left = posicaox + "px";
+
+    if (colidiuNaLateral()) {
+        posicaox = anterior;
+        jogador.style.left = posicaox + "px";
+    }
+}
+
+// PULAR
+function pular() {
+
+    if (morto) return;
+
+    if (noChao) {
+        velocidadeY = forcaPulo;
+        noChao = false;
+    }
+}
+
+
+
+
+  
+// CÂMERA
+function camera() {
+
+    let centroX = window.innerWidth / 2;
+    let centroY = window.innerHeight / 2;
+
+    let jogadorCentroX = posicaox + jogador.offsetWidth / 2;
+    let jogadorCentroY = posicaoy + jogador.offsetHeight / 2;
+
+    mundo.style.left = (centroX - jogadorCentroX) + "px";
+    mundo.style.top = (centroY - jogadorCentroY) + "px";
+}
+
+// FÍSICA
+function fisica() {
+
+    if (segurandoDireita) dmover();
+    if (segurandoEsquerda) emover();
+
+    let anterior = jogador.getBoundingClientRect();
+
+    velocidadeY += gravidade;
+    posicaoy += velocidadeY;
+
+    jogador.style.top = posicaoy + "px";
+
+    let atual = jogador.getBoundingClientRect();
+
+    noChao = false;
+
+    // PLATAFORMAS
+    for (let plataforma of plataformas) {
+
+        let b = plataforma.getBoundingClientRect();
+
+        let horizontal =
+            atual.right > b.left &&
+            atual.left < b.right;
+
+        // POUSAR EM CIMA
+        if (
+            horizontal &&
+            velocidadeY >= 0 &&
+            anterior.bottom <= b.top &&
+            atual.bottom >= b.top
+        ) {
+
+            posicaoy += b.top - atual.bottom;
+            velocidadeY = 0;
+            noChao = true;
+
+            jogador.style.top = posicaoy + "px";
+            atual = jogador.getBoundingClientRect();
+        }
+
+        // BATER POR BAIXO
+        else if (
+            horizontal &&
+            velocidadeY < 0 &&
+            anterior.top >= b.bottom &&
+            atual.top <= b.bottom
+        ) {
+
+            posicaoy += b.bottom - atual.top;
+            velocidadeY = 0;
+
+            jogador.style.top = posicaoy + "px";
+            atual = jogador.getBoundingClientRect();
+        }
+    }
+
+    // CHÃO
+    let piso = chao.getBoundingClientRect();
+
+    atual = jogador.getBoundingClientRect();
+
+    if (atual.bottom >= piso.top) {
+
+        posicaoy -= atual.bottom - piso.top;
+        velocidadeY = 0;
+        noChao = true;
+
+        jogador.style.top = posicaoy + "px";
+    }
+
+    // PAREDE
+    colisaoParede();
+
+    // CÂMERA
+    camera();
+
+    requestAnimationFrame(fisica);
+}
+
+// MORTE
+function matou() {
+                  
+    if (!morto) {
+
+        let original = jogador.getBoundingClientRect();
+
+let a = {
+    left: original.left + 10,
+    right: original.right - 10,
+    top: original.top + 10,
+    bottom: original.bottom - 5
+};
+
+        let encostou = monstros.some(function(monstro) {
+
+            let m = monstro.getBoundingClientRect();
+
+            return (
+                a.right > m.left &&
+                a.left < m.right &&
+                a.bottom > m.top &&
+                a.top < m.bottom
+            );
+        });
+
+        if (encostou) {
+
+            morto = true;
+
+            document.getElementById("gameover").style.display = "block";
+        }
+    }
+
+    requestAnimationFrame(matou);
+}
+
+// REINICIAR
+function reiniciar() {
+
+    morto = false;
+
+    posicaox = 0;
+    posicaoy = 40;
+
+    velocidadeY = 0;
+    noChao = false;
+
+    segurandoEsquerda = false;
+    segurandoDireita = false;
+
+    direcaoMonstro = 1;
+
+    jogador.style.left = "0px";
+    jogador.style.top = "40px";
+
+    // REPOSICIONAR CADA MONSTRO
+    for (let i = 0; i < monstros.length; i++) {
+        monstros[i].style.left = posicoesMonstros[i] + "px";
+    }
+
+    document.getElementById("gameover").style.display = "none";
+
+    camera();
+}
+
+// POSIÇÃO INICIAL DO JOGADOR
+jogador.style.position = "absolute";
+jogador.style.left = posicaox + "px";
+jogador.style.top = posicaoy + "px";
+
+// INICIAR
+camera();
+fisica();
+matou();
+moverMonstros();
+
+// VOAR 
+function voar(){
+if(morto)return;
+
+velocidadeY = -forcaVoar
+}
+
+//MUSICA
+
+let tocando = false;
+
+function alternarMusica() {
+
+    let musica = document.getElementById("musica");
+    let botao = document.getElementById("botaoMusica");
+
+    if (tocando == false) {
+
+        musica.play();
+        tocando = true;
+        botao.innerText = "🔊 Música ON";
+
+    } else {
+
+        musica.pause();
+        tocando = false;
+        botao.innerText = "🔇 Música OFF";
+
+    }
+}
+
+  
+</script>
