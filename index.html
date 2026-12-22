@@ -1,6 +1,7 @@
 
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=0.84">
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -421,8 +422,15 @@ velocidadeY = -forcaVoar
 }
 function tocarMusica() {
     let musica = document.getElementById("musica");
-    musica.play();
+    musica.volume = 0.35;
+
+    musica.play().catch(function() {
+        // O navegador pode bloquear a reprodução até haver outra interação.
+    });
 }
+
+document.addEventListener("pointerdown", tocarMusica, { once: true });
+document.addEventListener("keydown", tocarMusica, { once: true });
 
 
 
