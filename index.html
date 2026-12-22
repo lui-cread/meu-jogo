@@ -57,10 +57,6 @@
     <source src="DarkWinds.OGG" type="audio/ogg">
 </audio>
 
-<button onclick="alternarMusica()" id="botaoMusica">
-    🔇 Música OFF
-</button>
-
 </body>
 
 
@@ -422,30 +418,5 @@ if(morto)return;
 
 velocidadeY = -forcaVoar
 }
-
-//MUSICA
-
-let tocando = false;
-
-function alternarMusica() {
-
-    let musica = document.getElementById("musica");
-    let botao = document.getElementById("botaoMusica");
-
-    if (tocando == false) {
-
-        musica.play();
-        tocando = true;
-        botao.innerText = "🔊 Música ON";
-
-    } else {
-
-        musica.pause();
-        tocando = false;
-        botao.innerText = "🔇 Música OFF";
-
-    }
-}
-
   
 </script>
