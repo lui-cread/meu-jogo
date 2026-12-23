@@ -146,9 +146,12 @@ body {
 #controles button {
     touch-action: none;
 }
-button[onpointerdown="pular()"]{
-position: absolute;
-left: -400px;}
+#botao-pular {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
 
 #quarto{  
 position: absolute;
@@ -176,8 +179,8 @@ background:purple}
 
 #botao-musica {
     position: fixed;
-    left: 0px;
-    bottom: -100px;
+    top: 20px;
+    left: 20px;
     z-index: 1000;
 }
 
