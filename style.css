@@ -188,8 +188,11 @@ border-radius: 50%;
 background:purple}
 
 #botao-musica {
-position: absolute;
-bottom:200px ;}
+    position: fixed;
+    left: 150px;
+    bottom: 200px;
+    z-index: 1000;
+}
 
 
 
