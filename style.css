@@ -148,7 +148,7 @@ body {
 }
 button[onpointerdown="pular()"]{
 position: absolute;
-left: 100px;}
+left: 0px;}
 
 #quarto{  
 position: absolute;
