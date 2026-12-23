@@ -148,7 +148,7 @@ body {
 }
 button[onpointerdown="pular()"]{
 position: absolute;
-left: 400px;}
+left: -400px;}
 
 #quarto{  
 position: absolute;
@@ -177,7 +177,7 @@ background:purple}
 #botao-musica {
     position: fixed;
     left: 0px;
-    bottom: 50px;
+    bottom: -100px;
     z-index: 1000;
 }
 
