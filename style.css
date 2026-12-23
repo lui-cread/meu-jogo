@@ -148,7 +148,7 @@ body {
 }
 #botao-pular {
     position: fixed;
-    top: 20px;
+    top: 0px;
     right: 20px;
     z-index: 1000;
 }
