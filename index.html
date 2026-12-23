@@ -1,4 +1,5 @@
 <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=0.84">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
@@ -33,10 +34,9 @@
 
 </div>
 
+<button id="botao-musica" onclick="alternarMusica()">▶ Som</button>
+
 <div id="controles">
-
-    <button id="botao-musica" onclick="alternarMusica()">▶ Som</button>
-
     <button onclick="voar()">voar</button>
 
     <button
@@ -51,9 +51,9 @@
         onpointerleave="pararDireita()"
         onpointercancel="pararDireita()">➡️</button>
 
-    <button id="botao-pular" onpointerdown="pular()">⬆️</button>
-
 </div>
+
+<button id="botao-pular" onpointerdown="pular()">⬆️</button>
 
 <audio id="musica" loop>
     <source src="DarkWinds.OGG" type="audio/ogg">
