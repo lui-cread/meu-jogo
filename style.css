@@ -147,6 +147,13 @@ body {
 #controles button {
     touch-action: none;
 }
+
+#controles #botao-musica {
+    width: auto;
+    min-width: 70px;
+    padding: 0 10px;
+    touch-action: manipulation;
+}
 button[onpointerdown="pular()"]{
 position: absolute;
 left: 750px;}
