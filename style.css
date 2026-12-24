@@ -171,7 +171,7 @@ height: 70px;
 width: 50px;
 height: 50px;
 position: absolute;
-left: 250px;
+left: 1450px;
 top: 430px;
 margin: 0;  
 border-radius: 50%;
@@ -183,9 +183,6 @@ background:purple}
     bottom: 250px;
     z-index: 1000;
 }
-
-
-
 
 #portal button {
     width: 100%;
@@ -202,3 +199,36 @@ background:purple}
     user-select: none;
     touch-action: none;
 }
+
+#quinto{
+position: absolute;
+background-color: orange; 
+width: 20px;
+height: 1500px;
+left: 1500px; 
+bottom:-120px;
+}
+
+#sexto{position: absolute;
+background-color:orange; 
+width: 20px;
+height: 1500px;
+left: 2500px; 
+bottom:-120px;}
+
+button [onclick=("teleport()")]{
+    display: block;
+    position: relative;
+    z-index: 2001;
+    margin: 50px auto;
+    padding: 12px;
+    font-size: 18px;
+    touch-action: manipulation;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+
+    
