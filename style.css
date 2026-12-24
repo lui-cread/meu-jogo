@@ -44,7 +44,6 @@ button {
     margin: 0;
     user-select: none;
     -webkit-user-select: none;
-    -webkit-touch-callout: none;
     touch-action: none;
 }
 
@@ -147,12 +146,9 @@ body {
 #controles button {
     touch-action: none;
 }
-#botao-pular {
-    position: fixed;
-    top: 0px;
-    right: 20px;
-    z-index: 1000;
-}
+button[onpointerdown="pular()"]{
+position: absolute;
+left: 750px;}
 
 #quarto{  
 position: absolute;
@@ -161,10 +157,12 @@ position: absolute;
     width: 20px;
     height: 150px;
     background-color: blue;}
-    
+
 button[onclick="reiniciar()"]{
 width: 120px;  
 height: 70px;
+
+
   }
 
 #portal{
@@ -180,8 +178,8 @@ background:purple}
 
 #botao-musica {
     position: fixed;
-    top: 20px;
-    left: 20px;
+    left: 150px;
+    bottom: 200px;
     z-index: 1000;
 }
 
@@ -195,4 +193,4 @@ background:purple}
     border-radius: 50%;
     background: transparent;
     color: white;
-}    
+}
