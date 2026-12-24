@@ -1,5 +1,4 @@
 <head>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=0.84">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
@@ -19,7 +18,7 @@
 
     <div id="mundo">
     <div id="portal">
-        <button onclick="teleport()"></button>
+        <button onclick="teleport()">entrar</button>
     </div>
         <div id="pinimigo">😈</div>
         <div id="inimigo">😈</div>
@@ -34,9 +33,10 @@
 
 </div>
 
-<button id="botao-musica" onclick="alternarMusica()">▶ Som</button>
-
 <div id="controles">
+
+    <button id="botao-musica" onclick="alternarMusica()">▶ Som</button>
+
     <button onclick="voar()">voar</button>
 
     <button
@@ -51,9 +51,9 @@
         onpointerleave="pararDireita()"
         onpointercancel="pararDireita()">➡️</button>
 
-</div>
+    <button onpointerdown="pular()">⬆️</button>
 
-<button id="botao-pular" onpointerdown="pular()">⬆️</button>
+</div>
 
 <audio id="musica" loop>
     <source src="DarkWinds.OGG" type="audio/ogg">
@@ -448,4 +448,4 @@ function alternarMusica() {
 
 
     
-</script>
+        </script>
