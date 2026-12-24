@@ -18,7 +18,7 @@
 
     <div id="mundo">
     <div id="portal">
-        <button onclick="teleport()">entrar</button>
+        <button onclick="teleport()">teleport</button>
     </div>
         <div id="pinimigo">😈</div>
         <div id="inimigo">😈</div>
@@ -29,6 +29,8 @@
         <div id="quadrado"></div>
         <div id="terceiro"></div>
         <div id="quarto"></div>
+        <div id="quinto"></div>
+        <div id="sexto"></div>
     </div>
 
 </div>
@@ -90,6 +92,7 @@ let segurandoDireita = false;
 let morto = false;
 
 // ELEMENTOS
+let sexto = document.getElementById("sexto");
 let monstro = document.getElementById("inimigo");
 let jogador = document.getElementById("m");
 let quadrado = document.getElementById("quadrado");
@@ -100,9 +103,11 @@ let mundo = document.getElementById("mundo");
 let parede = document.getElementById("parede");
 let pinimigo = document.getElementById("pinimigo");
 let quarto = document.getElementById("quarto");
+let quinto = document.getElementById("quinto");  
 let portal = document.getElementById("portal");
 // PLATAFORMAS
-let plataformas = [quadrado, qquadrado, terceiro, quarto];
+let plataformas = [quadrado, qquadrado, terceiro, quarto,quinto,
+sexto                  ];
 
 // MONSTROS
 let monstros = [monstro, pinimigo];
@@ -421,6 +426,7 @@ if(morto)return;
 
 velocidadeY = -forcaVoar
 }
+//MUSICA
 function tocarMusica() {
     let musica = document.getElementById("musica");
     let botaoMusica = document.getElementById("botao-musica");
@@ -446,6 +452,17 @@ function alternarMusica() {
 }
 
 
+// TELEPORT
+function teleport(){
+    posicaox = 10000;
+    posicaoy = 0;
+    velocidadeY = 0;
+  
+    jogador.style.left = posicaox + "px";
+    jogador.style.top = posicaoy + "px";
+}
 
-    
-        </script>
+
+
+  
+    </script>
