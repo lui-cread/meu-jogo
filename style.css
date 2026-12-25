@@ -212,7 +212,7 @@ background-color: orange;
 width: 20px;
 height: 1500px;
 left: 1500px; 
-bottom:-100px;
+bottom:-140px;
 }
 
 #sexto{position: absolute;
@@ -220,7 +220,7 @@ background-color:orange;
 width: 20px;
 height: 1500px;
 left: 2500px; 
-bottom:-100px;}
+bottom:-140px;}
 
 button [onclick=("teleport()")]{
     display: block;
