@@ -1,0 +1,259 @@
+
+/* TELA */
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+#tela {
+    position: fixed;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* MUNDO */
+#mundo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3000px;
+    height: 100vh;
+}
+
+/* PERSONAGEM */
+#m {
+    position: absolute;
+    left: 0;
+    top: 40px;
+    margin: 0;
+    font-size: 40px;
+}
+
+/* CONTROLES */
+#controles {
+    position: fixed;
+    bottom: 3dvh;
+    left: 2vw;
+    z-index: 1000;
+    display: flex;
+    gap: 2vw;
+}
+
+/* BOTÕES */
+button {
+    width: 70px;
+    height: 70px;
+    margin: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+/* PRIMEIRO QUADRADO */
+#qquadrado {
+    position: absolute;
+    left: 250px;
+    top: 430px;
+    width: 100px;
+    height: 25px;
+    background-color: red;
+}
+
+/* SEGUNDO QUADRADO */
+#quadrado {
+    position: absolute;
+    left: 420px;
+    top: 390px;
+    width: 100px;
+    height: 25px;
+    background-color: black;
+}
+
+/* TERCEIRO QUADRADO */
+#terceiro {
+    position: absolute;
+    left: 580px;
+    top: 350px;
+    width: 500px;
+    height: 25px;
+    background-color: blue;
+}
+
+/* CHÃO */
+#chao {
+    position: absolute;
+    left: 0;
+    top: 500px;
+    width: 30000px;
+    height: 20px;
+    background-color: gray;
+}
+
+/* PAREDE INVISÍVEL */
+#parede {
+    position: absolute;
+    left: 3000px;
+    top: 0;
+    width: 50px;
+    height: 100vh;
+    background: transparent;
+}
+
+/* PÁGINA */
+body {
+    margin: 0;
+    overflow: hidden;
+    touch-action: none;}
+#inimigo {
+    position: absolute;
+    left: 560px;
+    top: 310px;
+    margin: 0;}
+
+#pinimigo {
+    position: absolute;
+    left: 760px;
+    top: 380px;
+    margin: 0;}
+
+#gameover {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2000;
+    background: black;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: auto;
+}
+
+#gameover button {
+    display: block;
+    position: relative;
+    z-index: 2001;
+    margin: 50px auto;
+    padding: 12px;
+    font-size: 18px;
+    touch-action: manipulation;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#controles button {
+    touch-action: none;
+}
+button[onpointerdown="pular()"] {
+    position: fixed;
+    left: auto;
+    right: 20px;
+    bottom: 3dvh;
+}
+
+#quarto{  
+position: absolute;
+    left: 1080px;
+    top: 350px;
+    width: 20px;
+    height: 150px;
+    background-color: blue;}
+
+button[onclick="reiniciar()"]{
+width: 120px;  
+height: 70px;
+
+
+  }
+
+#portal{
+  
+width: 50px;
+height: 50px;
+position: absolute;
+left: 1450px;
+top: 430px;
+margin: 0;  
+border-radius: 50%;
+background:purple}
+
+#botao-musica {
+position: fixed;
+    right: 20px;
+    top: 3dvh;
+}
+
+#portal button {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+}
+
+#tela {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: none;
+}
+
+#quinto{
+position: absolute;
+background-color: orange; 
+width: 20px;
+height: 1500px;
+left: 1500px; 
+bottom:-120px;
+}
+
+#sexto{position: absolute;
+background-color:orange; 
+width: 20px;
+height: 1500px;
+left: 2500px; 
+bottom:-120px;}
+
+button [onclick=("teleport()")]{
+    display: block;
+    position: relative;
+    z-index: 2001;
+    margin: 50px auto;
+    padding: 12px;
+    font-size: 18px;
+    touch-action: manipulation;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+@media (max-width: 600px) {
+    /* Celulares */
+}
+
+@media (min-width: 601px) {
+    /* Tablets e computadores */
+}
+
+@media (orientation: landscape) {
+
+    #tela {
+        width: 100vw;
+        height: 100dvh;
+    }
+
+    #mundo {
+        height: 100dvh;
+    }
+
+}
+
+  
