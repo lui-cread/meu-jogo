@@ -1,11 +1,15 @@
-
 /* TELA */
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
 #tela {
     position: fixed;
-    width: 100%;
-    height: 100vh;
-    top: 0;
-    left: 0;
+    width: 100vw;
+    height: 100dvh;
     overflow: hidden;
 }
 
@@ -30,12 +34,11 @@
 /* CONTROLES */
 #controles {
     position: fixed;
-    bottom: 20px;
-    left: 10px;
+    bottom: 3dvh;
+    left: 2vw;
     z-index: 1000;
     display: flex;
-    align-items: center;
-    gap: 12px;
+    gap: 2vw;
 }
 
 /* BOTÕES */
@@ -147,9 +150,12 @@ body {
 #controles button {
     touch-action: none;
 }
-button[onpointerdown="pular()"]{
-position: absolute;
-left: 750px;}
+button[onpointerdown="pular()"] {
+    position: fixed;
+    left: auto;
+    right: 20px;
+    bottom: 3dvh;
+}
 
 #quarto{  
 position: absolute;
@@ -178,10 +184,9 @@ border-radius: 50%;
 background:purple}
 
 #botao-musica {
-    position: fixed;
-    left: 0px;
-    bottom: 250px;
-    z-index: 1000;
+position: fixed;
+    right: 20px;
+    top: 3dvh;
 }
 
 #portal button {
@@ -200,35 +205,4 @@ background:purple}
     touch-action: none;
 }
 
-#quinto{
-position: absolute;
-background-color: orange; 
-width: 20px;
-height: 1500px;
-left: 1500px; 
-bottom:-120px;
-}
-
-#sexto{position: absolute;
-background-color:orange; 
-width: 20px;
-height: 1500px;
-left: 2500px; 
-bottom:-120px;}
-
-button [onclick=("teleport()")]{
-    display: block;
-    position: relative;
-    z-index: 2001;
-    margin: 50px auto;
-    padding: 12px;
-    font-size: 18px;
-    touch-action: manipulation;
-    pointer-events: auto;
-    user-select: none;
-    -webkit-user-select: none;
-}
-
-
-
-    
+        
