@@ -205,4 +205,52 @@ position: fixed;
     touch-action: none;
 }
 
+#quinto{
+position: absolute;
+background-color: orange; 
+width: 20px;
+height: 1500px;
+left: 1500px; 
+bottom:-120px;
+}
+
+#sexto{position: absolute;
+background-color:orange; 
+width: 20px;
+height: 1500px;
+left: 2500px; 
+bottom:-120px;}
+
+button [onclick=("teleport()")]{
+    display: block;
+    position: relative;
+    z-index: 2001;
+    margin: 50px auto;
+    padding: 12px;
+    font-size: 18px;
+    touch-action: manipulation;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+@media (max-width: 600px) {
+    /* Celulares */
+}
+
+@media (min-width: 601px) {
+    /* Tablets e computadores */
+}
+
+@media (orientation: landscape) {
+
+    #tela {
+        width: 100vw;
+        height: 100dvh;
+    }
+
+    #mundo {
+        height: 100dvh;
+    }
+}
         
